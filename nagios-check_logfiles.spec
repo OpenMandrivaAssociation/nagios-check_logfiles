@@ -3,11 +3,11 @@
 
 Name:		nagios-check_logfiles
 Version:	2.5.6.1
-Release:	4
+Release:	5
 Summary:	Check log files for specific patterns
 Group:		Networking/Other
 License:	BSD
-URL:		https://www.consol.com/opensource/nagios/check-logfiles
+URL:		https://omd.consol.de/docs/plugins/check_logfiles/
 Source:     http://www.consol.com/fileadmin/opensource/Nagios/check_logfiles-%{version}.tar.gz
 
 BuildRequires:	autoconf
