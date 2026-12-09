@@ -1,35 +1,37 @@
-# This package is de-facto noarch, but we need to install files to arch-specific places
+# The plugin is a perl script installed under the arch libdir.
 %define debug_package %{nil}
 
 Name:		nagios-check_logfiles
-Version:	2.5.6.1
-Release:	5
+Version:	4.2
+Release:	1
 Summary:	Check log files for specific patterns
 Group:		Networking/Other
-License:	BSD
-URL:		https://omd.consol.de/docs/plugins/check_logfiles/
-Source:     http://www.consol.com/fileadmin/opensource/Nagios/check_logfiles-%{version}.tar.gz
+License:	GPLv2+
+URL:		https://github.com/lausser/check_logfiles
+# https://github.com/lausser/check_logfiles/archive/refs/tags/4.2.tar.gz
+Source0:	check_logfiles-%{version}.tar.gz
 
 BuildRequires:	autoconf
 BuildRequires:	automake
-BuildRequires:	libtool-base
-BuildRequires:	slibtool
+BuildRequires:	gawk
 BuildRequires:	make
+BuildRequires:	perl
+
 %description
-check_logfiles is a Plugin for Nagios which scans log files for specific
-patterns.
+check_logfiles is a Nagios plugin which scans log files for specific
+patterns. 4.2 folds the perl search modules into one plugin script and
+adds journald, ipmitool, and dmesg searches.
 
 %prep
 %setup -q -n check_logfiles-%{version}
 
 %build
-%configure2_5x --build=i586-mandriva-linux-gnu --libexec=%{_libdir}/nagios/plugins
+autoreconf -fi
+%configure --libexecdir=%{_libdir}/nagios/plugins --with-nagios-user=root --with-nagios-group=root
 %make
-
 
 %install
 %makeinstall_std
 
 %files
 %{_libdir}/nagios/plugins/check_logfiles
-
